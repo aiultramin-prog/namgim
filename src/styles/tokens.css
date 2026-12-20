@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────────
+   남김 디자인 토큰
+   라이트: 미색·먹색·딥그린 (A 잔고)
+   다크:   흑색 작업대 (B 데스크 감성) + 밝힌 그린
+   강조색은 한 가지. 이익=그린, 손실=주홍, 경고=앰버.
+   ───────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --bg-tint: #f1efe9;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --surface-3: #e6e3db;
+  --line: #ebe8e1;
+  --line-strong: #d9d5cb;
+  --ink: #14171a;
+  --ink-2: #3c4248;
+  --ink-3: #6b7075;
+  --ink-4: #9a9ea3;
+  --accent: #0e6b4e;
+  --accent-strong: #0a5840;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eee8;
+  --accent-softer: #eef5f1;
+  --gain: #0e6b4e;
+  --loss: #c2410c;
+  --loss-soft: #fbece3;
+  --warn: #b4530a;
+  --warn-soft: #f8eedf;
+  --chart-muted: #d5e5dd;
+  --chart-muted-2: #e7e4dc;
+  --overlay: rgba(20, 23, 26, 0.38);
+  --shadow-lg: 0 24px 60px -18px rgba(20, 23, 26, 0.28), 0 2px 6px rgba(20, 23, 26, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(20, 23, 26, 0.18);
+  --shadow-sm: 0 1px 2px rgba(20, 23, 26, 0.06);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --toast-bg: #14171a;
+  --toast-ink: #f6f5f1;
+
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --r-xs: 8px;
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --nav-h: 64px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1012;
+  --bg-tint: #121518;
+  --surface: #15181b;
+  --surface-2: #1c2024;
+  --surface-3: #252a30;
+  --line: #22272d;
+  --line-strong: #30363d;
+  --ink: #e8eaed;
+  --ink-2: #c3c8ce;
+  --ink-3: #8b929a;
+  --ink-4: #636a72;
+  --accent: #46c592;
+  --accent-strong: #5fd6a4;
+  --accent-ink: #06140e;
+  --accent-soft: rgba(70, 197, 146, 0.14);
+  --accent-softer: rgba(70, 197, 146, 0.08);
+  --gain: #5bd49a;
+  --loss: #ff7a66;
+  --loss-soft: rgba(255, 122, 102, 0.12);
+  --warn: #f5b544;
+  --warn-soft: rgba(245, 181, 68, 0.12);
+  --chart-muted: #2a3a33;
+  --chart-muted-2: #262b31;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --nav-bg: rgba(14, 16, 18, 0.84);
+  --toast-bg: #e8eaed;
+  --toast-ink: #0e1012;
+}

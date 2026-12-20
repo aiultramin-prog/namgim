@@ -1,0 +1,460 @@
+/* 기기 간 동기화 · 공용 PC 잠금 */
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+/* 상태 표시등 */
+.sync-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 0%, transparent);
+}
+.sync-led.tone-ok {
+  background: var(--accent);
+}
+.sync-led.tone-busy {
+  background: var(--accent);
+  animation: led-pulse 1.2s ease-in-out infinite;
+}
+.sync-led.tone-warn {
+  background: var(--warn);
+}
+.sync-led.tone-bad {
+  background: var(--loss);
+}
+@keyframes led-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.sync-row {
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+}
+.sync-row b {
+  color: var(--ink-2);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sync-chip .sync-led {
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.sync-chip.tone-bad,
+.sync-chip.tone-warn {
+  color: var(--warn);
+}
+
+/* 소개 */
+.sync-hero {
+  text-align: center;
+  padding: 6px 8px 22px;
+}
+.sync-hero h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  margin: 18px 0 8px;
+}
+.sync-hero p {
+  color: var(--ink-3);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+  text-wrap: pretty;
+}
+.sync-hero p b {
+  color: var(--ink);
+}
+.sync-orbit {
+  position: relative;
+  width: 200px;
+  height: 128px;
+  margin: 8px auto 0;
+}
+.sync-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 14px 30px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 50%;
+}
+.sync-orbit .hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px -12px rgba(14, 107, 78, 0.45), 0 0 0 1px var(--line);
+}
+.sync-orbit .dev {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  animation: dev-float 3.6s var(--ease) infinite;
+}
+.sync-orbit .d1 {
+  left: 6px;
+  top: 6px;
+}
+.sync-orbit .d2 {
+  right: 6px;
+  top: 6px;
+  animation-delay: -0.9s;
+}
+.sync-orbit .d3 {
+  left: 6px;
+  bottom: 6px;
+  animation-delay: -1.8s;
+}
+.sync-orbit .d4 {
+  right: 6px;
+  bottom: 6px;
+  animation-delay: -2.7s;
+}
+@keyframes dev-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* 연결 단계 */
+.sync-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sync-step + .sync-step {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.sync-step {
+  padding-bottom: 12px;
+}
+.sync-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sync-step-head h3 {
+  font-size: 15.5px;
+  margin: 0;
+}
+.sync-step-head .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.sync-step-body {
+  padding-left: 34px;
+}
+.sync-step-body .seg {
+  margin-bottom: 8px;
+}
+.token-how {
+  margin: 12px 0 14px;
+  padding-left: 18px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.token-how b {
+  color: var(--ink);
+}
+
+/* 연결 상태 카드 */
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sync-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.sync-status.tone-warn .sync-badge {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+.sync-status.tone-bad .sync-badge {
+  color: var(--loss);
+  background: var(--loss-soft);
+}
+.sync-status.tone-off .sync-badge {
+  color: var(--ink-3);
+  background: var(--surface-2);
+}
+.sync-title {
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  margin: 2px 0 3px;
+}
+.sync-sub {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 처음 연결: 합치기 선택 */
+.choice-card {
+  margin-bottom: 16px;
+  box-shadow: 0 0 0 1.5px var(--warn);
+}
+.choice-card h3 {
+  font-size: 16.5px;
+  margin: 4px 0 14px;
+}
+.choice-vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.choice-vs > div {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.choice-vs b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+/* 다른 기기 연결 */
+.pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 18px;
+}
+.pair-qr {
+  width: 256px;
+  height: 256px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+  color: var(--ink-3);
+  transition: opacity 0.3s, filter 0.3s;
+}
+.pair-qr.expired {
+  opacity: 0.25;
+  filter: blur(2px);
+}
+.pair-qr .qr {
+  width: 100%;
+  height: 100%;
+}
+.pair-code {
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pair-enter .code-input {
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.sheet-lead {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 기기별 안내 */
+.guide-grid {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .guide-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.guide-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.guide-card .lead {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.guide-card h3 {
+  font-size: 14.5px;
+  margin: 2px 0 4px;
+}
+.guide-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin: 0;
+  text-wrap: pretty;
+}
+.guide-card b {
+  color: var(--ink);
+}
+
+/* 공용 PC 잠금 화면 */
+.lock {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(120% 70% at 50% 0%, var(--accent-softer), transparent 60%), var(--bg);
+}
+.lock-inner {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lock-inner h1 {
+  font-size: 22px;
+  margin: 12px 0 4px;
+  letter-spacing: -0.02em;
+}
+.lock-sub {
+  color: var(--ink-3);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+.pin-dots {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.pin-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.6px var(--line-strong);
+  transition: background 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+.pin-dots span.on {
+  background: var(--ink);
+  box-shadow: none;
+  transform: scale(1.08);
+}
+.pin-dots.shake {
+  animation: pin-shake 0.38s var(--ease);
+}
+@keyframes pin-shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+.lock-msg {
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 14px 22px;
+}
+.pin-key {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 560;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  display: grid;
+  place-items: center;
+  transition: transform 0.08s, background 0.12s;
+  font-variant-numeric: tabular-nums;
+}
+.pin-key:active {
+  transform: scale(0.94);
+  background: var(--surface-2);
+}
+.lock-forget {
+  margin-top: 26px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
