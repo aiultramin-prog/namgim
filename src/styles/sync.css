@@ -149,6 +149,12 @@
   flex-direction: column;
   gap: 4px;
 }
+/* 저장소 이름: 좁은 폰에서도 '아이디/namgim-sync'가 잘리지 않게 (iOS 확대 방지로 16px 유지) */
+.sync-steps .input.repo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 .sync-step + .sync-step {
   border-top: 1px solid var(--line);
   padding-top: 16px;

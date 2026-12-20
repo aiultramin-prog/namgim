@@ -173,7 +173,7 @@ export function ConnectForm({ preset, onDone }: { preset?: PairPayload; onDone?:
       <div className="card sync-steps">
         <Step n={1} title="장부 저장소">
           <Field hint="GitHub 아이디/저장소 이름. 비공개 저장소여야 해요.">
-            <input className="input mono" value={repoName} onChange={(e) => setRepoName(e.target.value)} placeholder={`아이디/${DATA_REPO}`} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+            <input className="input repo" value={repoName} onChange={(e) => setRepoName(e.target.value)} placeholder={`아이디/${DATA_REPO}`} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
           </Field>
         </Step>
         <Step n={2} title="이 기기용 토큰">

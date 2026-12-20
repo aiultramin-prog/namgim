@@ -1,7 +1,7 @@
 {
   "name": "resale-ledger-v2",
   "private": true,
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0-alpha.2",
   "description": "남김(NAMGIM) — 개인 리셀 장부 PWA",
   "type": "module",
   "scripts": {

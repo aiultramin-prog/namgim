@@ -12,7 +12,7 @@ import { DATA_TABLES, ENTITY_OF, type LedgerKind } from './db';
 import type { Repo } from './repo';
 import { ValidationError, withWriteLock } from './tx';
 
-export const APP_VERSION = '2.0.0-alpha.1';
+export const APP_VERSION = '2.0.0-alpha.2';
 export const BACKUP_FORMAT_VERSION = 1;
 
 type Data = Record<string, unknown[]>;
