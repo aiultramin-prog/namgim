@@ -186,7 +186,7 @@ export function ConnectForm({ preset, onDone }: { preset?: PairPayload; onDone?:
               </a>
               <ul className="token-how">
                 <li>
-                  Repository access: <b>Only select repositories</b> → <span className="mono">{repoName.split('/')[1] || DATA_REPO}</span>
+                  Repository access: <b>Only select repositories</b> → <span className="mono">{repoName.split('/')[1] || DATA_REPO}</span> (기본값 Public repositories로 두면 연결이 안 돼요)
                 </li>
                 <li>
                   Permissions → Contents: <b>Read and write</b>
@@ -681,7 +681,7 @@ function DeviceGuide() {
           <b>공용 PC</b>로 연결하고 PIN 6자리. 탭을 닫거나 15분 넘게 비우면 잠기고, 잠기면 이 PC의 사본은 지워져요. 링크는 폰의 &lsquo;링크 복사&rsquo;로 보내면 편해요.
         </GuideCard>
         <GuideCard icon="shield" title="안전하게">
-          토큰은 <b>{DATA_REPO} 저장소 하나</b>에만 쓰도록 만드세요. 기기를 잃어버리면 GitHub 설정에서 그 토큰만 지우면 돼요.
+          토큰은 <b>{DATA_REPO} 저장소 하나</b>에만 쓰도록 만드세요. QR로 연결한 기기는 같은 토큰을 써요. 기기를 잃어버리면 GitHub에서 그 토큰을 지우고, 새 토큰으로 남은 기기를 다시 연결하세요.
         </GuideCard>
       </div>
     </section>

@@ -43,7 +43,8 @@
 
 ### 잃어버렸을 때
 
-GitHub → Settings → Developer settings → Fine-grained tokens에서 그 기기에 쓴 토큰을 **Revoke**하면 그 기기는 더 이상 장부에 접근할 수 없습니다. 장부 변경 이력은 `namgim-sync` 저장소의 커밋 기록(기기 이름 포함)으로 볼 수 있습니다.
+QR·링크로 연결한 기기들은 **같은 토큰**을 씁니다. 기기를 잃어버리면 GitHub → Settings → Developer settings → Fine-grained tokens에서 그 토큰을 **Delete**하세요. 그 토큰을 쓰던 기기는 모두 끊기므로, 새 토큰을 만들어 남은 기기를 다시 연결합니다. 장부는 GitHub에 그대로 있습니다.
+병원 PC처럼 따로 끊고 싶은 기기는 QR 대신 그 기기용 토큰을 따로 만들어 연결하면 그 토큰만 지울 수 있습니다. 장부 변경 이력은 `namgim-sync` 저장소의 커밋 기록(기기 이름 포함)으로 볼 수 있습니다.
 
 ## 동기화 방식
 
